@@ -94,3 +94,135 @@ db.students.find().forEach(function(student) {
 
 // Perform the bulk write operation to update all students
 db.students.bulkWrite(bulkOps);
+
+db.students.find({})
+
+db.students.updateMany({}, {$pop: {courses: 1}})
+db.students.updateMany({}, {$addToSet: {courses: {$each: ["Noman", "salman"]}}})
+db.students.updateMany({}, {$pop: {courses: -1}})
+db.students.updateMany({}, {$pull: {courses: {$in: ["Noman", "salman"]}}})
+db.students.updateMany({}, {$unset: {courses: ""}})
+db.students.find({})
+
+  db.students.insertMany([
+    {
+        name: "Alice",
+        age: 20,
+        gender: "female",
+        marks: 88,
+        grade: "A",
+        courses: [
+            { courseName: "Mathematics", instructor: "Dr. Smith", duration: "3 months" },
+            { courseName: "Physics", instructor: "Dr. Brown", duration: "4 months" }
+        ]
+    },
+    {
+        name: "Bob",
+        age: 22,
+        gender: "male",
+        marks: 75,
+        grade: "B",
+        courses: [
+            { courseName: "Literature", instructor: "Prof. Johnson", duration: "2 months" },
+            { courseName: "History", instructor: "Prof. Lee", duration: "2.5 months" }
+        ]
+    },
+    {
+        name: "Carol",
+        age: 23,
+        gender: "female",
+        marks: 92,
+        grade: "A",
+        courses: [
+            { courseName: "Biology", instructor: "Dr. Adams", duration: "3 months" },
+            { courseName: "Chemistry", instructor: "Dr. Harris", duration: "4 months" },
+            { courseName: "English", instructor: "Prof. Walker", duration: "3 months" }
+        ]
+    },
+    {
+        name: "David",
+        age: 21,
+        gender: "male",
+        marks: 79,
+        grade: "B",
+        courses: [
+            { courseName: "Art", instructor: "Dr. Taylor", duration: "1.5 months" },
+            { courseName: "Music", instructor: "Prof. King", duration: "2 months" }
+        ]
+    },
+    {
+        name: "Eva",
+        age: 20,
+        gender: "female",
+        marks: 85,
+        grade: "A",
+        courses: [
+            { courseName: "Philosophy", instructor: "Dr. Moore", duration: "2 months" },
+            { courseName: "Psychology", instructor: "Prof. Scott", duration: "3 months" }
+        ]
+    },
+    {
+        name: "Frank",
+        age: 24,
+        gender: "male",
+        marks: 77,
+        grade: "C",
+        courses: [
+            { courseName: "Engineering", instructor: "Dr. Carter", duration: "4 months" },
+            { courseName: "Economics", instructor: "Prof. Harris", duration: "3 months" }
+        ]
+    },
+    {
+        name: "Grace",
+        age: 25,
+        gender: "female",
+        marks: 90,
+        grade: "A",
+        courses: [
+            { courseName: "Marketing", instructor: "Prof. Murphy", duration: "3 months" },
+            { courseName: "Finance", instructor: "Prof. Green", duration: "2.5 months" }
+        ]
+    },
+    {
+        name: "Henry",
+        age: 26,
+        gender: "male",
+        marks: 83,
+        grade: "B",
+        courses: [
+            { courseName: "Law", instructor: "Dr. Jackson", duration: "6 months" },
+            { courseName: "Philosophy", instructor: "Prof. Collins", duration: "2 months" }
+        ]
+    },
+    {
+        name: "Isabella",
+        age: 21,
+        gender: "female",
+        marks: 91,
+        grade: "A",
+        courses: [
+            { courseName: "Computer Science", instructor: "Dr. Evans", duration: "4 months" },
+            { courseName: "Artificial Intelligence", instructor: "Prof. Turner", duration: "5 months" }
+        ]
+    },
+    {
+        name: "Jack",
+        age: 23,
+        gender: "male",
+        marks: 78,
+        grade: "B",
+        courses: [
+            { courseName: "Business Management", instructor: "Dr. Moore", duration: "4 months" },
+            { courseName: "Human Resources", instructor: "Prof. Wright", duration: "2 months" }
+        ]
+    }
+])
+
+//filter opertor
+db.students.updateMany({}, {$set: {"courses.$[].instructor": "Noman Khial"}})
+
+//positional opertor
+db.students.updateMany({}, {$set:{"cources.$.insructor": "Salman Khial"}})
+
+// indexed match
+db.students.updateMany({}, {$set:{"cources.0.insructor": "Salman Khial"}})
